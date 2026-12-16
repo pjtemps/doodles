@@ -28,11 +28,13 @@ files as they are.
 3. Commit straight to `main` ("Add <slug>") and push. This is the owner's
    standing instruction: no other branches, no pull requests, because Pages
    only serves `main`.
-4. Wait for the deploy: poll
-   `gh api repos/pjtemps/doodles/pages/builds/latest --jq '{status, commit}'`
-   until `commit` is the SHA you pushed and `status` is `built` (`errored`:
-   check the repo's Actions run). Then confirm the page answers 200:
-   `curl -sI https://pjtemps.github.io/doodles/<slug>/`
+4. Wait for the deploy (under a minute). Each push starts a run called
+   "pages build and deployment". Poll
+   `gh api "repos/pjtemps/doodles/actions/runs?per_page=5" --jq '.workflow_runs[] | {id, head_sha, status, conclusion}'`
+   until the run whose `head_sha` is the commit you pushed shows `completed` /
+   `success`. Claude's cloud sessions can't use the Pages API or open
+   pjtemps.github.io, so this run is the check; if
+   `curl -sI https://pjtemps.github.io/doodles/<slug>/` does work, use it too.
 5. Reply with the link: `https://pjtemps.github.io/doodles/<slug>/`
 
 To change or delete a page: edit or remove its folder, push to `main`, and wait
@@ -43,4 +45,7 @@ for the deploy the same way.
 - Everything here is public. The site has no list of pages, but anyone who
   opens the repo on GitHub sees every folder. Never put anything private here.
 - A new Claude session needs `pjtemps/doodles` attached (selected when the
-  session starts) to read this file and push.
+  session starts) to read this file and push. Pushing also needs the Claude
+  GitHub App installed on the pjtemps org (done; github.com/apps/claude).
+- Pages settings can't be changed from Claude's cloud sessions; the owner
+  changes them at github.com/pjtemps/doodles/settings/pages.
