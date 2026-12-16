@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to play Cacho (Dudo)</title>
+<meta name="description" content="Learn the dice-bluffing game Cacho / Dudo: the rules in plain English, step-by-step example rounds, and a practice game.">
+<style>
+:root{
+  --bg:#f7f1e6; --ink:#241c14; --muted:#75685a; --card:#fffdf8; --line:#e7dccb;
+  --felt:#22684d; --felt2:#164734;
+  --accent:#c4432a; --gold:#e5aa22; --good:#2e8b4e; --teal:#1f8a8a;
+  --die:#fffdf7; --pip:#241c14; --ace:#c9302c;
+  --shadow:0 1px 2px rgba(60,40,10,.06),0 8px 24px rgba(60,40,10,.07);
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#14110d;--ink:#f2eadd;--muted:#ab9e8c;--card:#1e1a15;--line:#352d24;--felt:#185039;--felt2:#0f3626;--shadow:none;--accent:#e0583c;--good:#4cb877}
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+a{color:var(--accent)}
+b{font-weight:800}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+main{max-width:860px;margin:0 auto;padding:0 18px 40px}
+section{scroll-margin-top:60px}
+h2{font-size:clamp(1.5rem,5vw,2.05rem);line-height:1.15;margin:56px 0 8px;letter-spacing:-.01em}
+h2 .num{display:inline-grid;place-items:center;width:1.55em;height:1.55em;border-radius:50%;background:var(--accent);color:#fff;font-size:.62em;margin-right:.45em;vertical-align:.2em}
+h3{margin:0 0 6px;font-size:1.1rem;line-height:1.25}
+.sub{color:var(--muted);margin:0 0 18px;font-size:1.02rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.card p{margin:0}
+.card p+p{margin-top:8px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.emo{font-size:1.7rem;line-height:1;display:block;margin-bottom:8px}
+.lbl{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;font-weight:800;color:var(--muted)}
+.tag{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;background:var(--accent);color:#fff;padding:3px 8px;border-radius:99px;font-weight:800;vertical-align:.15em;margin-right:6px}
+ul{margin:8px 0;padding-left:1.2em}
+li{margin:3px 0}
+
+/* ---------- hero ---------- */
+.hero{background:radial-gradient(120% 90% at 50% 0%,#2d7a5c 0%,var(--felt2) 75%);color:#f6f0e6;padding:40px 18px 30px;text-align:center;overflow:hidden}
+.hero .kicker{text-transform:uppercase;letter-spacing:.16em;font-size:.78rem;opacity:.8;font-weight:800}
+.hero h1{font-size:clamp(2.7rem,12vw,4.6rem);font-weight:900;letter-spacing:-.02em;line-height:1;margin:.18em 0 .15em}
+.hero h1 span{color:var(--gold)}
+.hero .lede{max-width:35rem;margin:0 auto 10px;font-size:1.08rem;opacity:.93}
+.stage{position:relative;height:112px;max-width:340px;margin:4px auto 10px}
+.stage .dice{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:6px}
+.stage .cup{position:absolute;left:50%;bottom:0;width:276px;margin-left:-138px;height:104px;opacity:0;transform:translateY(-36px);transition:transform .35s cubic-bezier(.3,.8,.3,1),opacity .3s;pointer-events:none}
+.stage.down .cup{opacity:1;transform:none}
+.stage.shaking .cupshape{animation:shake .11s linear infinite alternate}
+.cupshape{width:100%;height:100%;clip-path:polygon(15% 0,85% 0,100% 100%,0 100%);background:linear-gradient(90deg,#4a210c,#8d4f27 25%,#b8743f 48%,#8d4f27 72%,#3f1c0a);position:relative}
+.cupshape::before{content:'';position:absolute;left:0;right:0;bottom:0;height:18px;background:linear-gradient(#6b3415,#3a190a)}
+.cupshape::after{content:'';position:absolute;top:22px;left:15%;right:15%;border-top:2px dashed rgba(255,226,190,.5)}
+@keyframes shake{from{transform:translateX(-6px) rotate(-2.5deg)}to{transform:translateX(6px) rotate(2.5deg)}}
+.herocap{max-width:30rem;margin:12px auto 0;font-size:.95rem;opacity:.9;min-height:3em}
+
+/* ---------- nav ---------- */
+.toc{position:sticky;top:0;z-index:20;background:var(--bg);background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.toc div{max-width:860px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:8px 14px;scrollbar-width:none}
+.toc div::-webkit-scrollbar{display:none}
+.toc a{white-space:nowrap;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:5px 12px;border-radius:99px;font-weight:700;font-size:.86rem}
+.toc a.hot{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* ---------- buttons ---------- */
+button{font:inherit;color:inherit}
+.btn{font-weight:800;border:0;border-radius:12px;padding:10px 16px;cursor:pointer;background:var(--ink);color:var(--bg);line-height:1.2;transition:transform .1s,opacity .2s}
+.btn:active:not(:disabled){transform:scale(.97)}
+.btn small{font-weight:600;opacity:.85;font-size:.78em}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.red{background:var(--accent);color:#fff}
+.btn.gold{background:var(--gold);color:#241c14}
+.btn.teal{background:var(--teal);color:#fff}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.linkbtn{border:0;background:none;color:inherit;text-decoration:underline;cursor:pointer;font-size:.85rem;opacity:.85;padding:4px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:4px 11px;font-weight:700;font-size:.85rem;cursor:pointer}
+.chip:hover{border-color:var(--accent)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* ---------- dice ---------- */
+.die{--s:28px;width:var(--s);height:var(--s);border-radius:calc(var(--s)*.22);background:var(--die);display:inline-grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:calc(var(--s)*.13);box-shadow:inset 0 -2px 0 rgba(0,0,0,.13),0 1px 3px rgba(0,0,0,.3);flex:none;position:relative;transition:transform .25s,opacity .25s,box-shadow .25s;vertical-align:middle}
+.die i{display:block;width:80%;height:80%;margin:auto;border-radius:50%}
+.die i.on{background:var(--pip)}
+.die.v1 i.on{background:var(--ace);width:100%;height:100%}
+.die.sm{--s:22px}.die.md{--s:34px}.die.lg{--s:44px}
+.die.match{box-shadow:0 0 0 3px #4fd083,0 4px 10px rgba(0,0,0,.35);transform:translateY(-3px)}
+.die.wild{box-shadow:0 0 0 3px var(--gold),0 4px 10px rgba(0,0,0,.35);transform:translateY(-3px)}
+.die.dim{opacity:.3}
+.die.peek{opacity:.62;outline:1.5px dashed rgba(255,255,255,.7);outline-offset:2px}
+.die.new{animation:pop .6s;box-shadow:0 0 0 3px #7fd3ff}
+.die.ghost{background:transparent;border:2px dashed rgba(255,255,255,.6);box-shadow:none;grid-template:1fr/1fr;padding:0;place-items:center;color:#ffb4a4;font-weight:900;font-size:calc(var(--s)*.55);line-height:1;animation:pop .5s}
+.die.rolling{animation:roll .5s ease-out}
+@keyframes roll{0%{transform:rotate(-200deg) scale(.5);opacity:.2}100%{transform:none;opacity:1}}
+@keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+
+/* ---------- faces ---------- */
+.faces{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.face{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 4px 10px}
+.face b{display:block;margin-top:6px;font-size:1.02rem}
+.face small{color:var(--muted);font-size:.76rem;display:block;line-height:1.3}
+.face.ace{border:2px solid var(--gold)}
+.face.ace small{color:var(--accent);font-weight:800}
+@media (max-width:560px){.faces{grid-template-columns:repeat(3,1fr)}}
+
+/* ---------- widgets ---------- */
+.widget{margin-top:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:12px 0}
+.row .lbl.w{min-width:70px}
+.x{font-weight:800;color:var(--muted)}
+.phrase{font-weight:800;color:var(--accent)}
+.stepper{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg)}
+.stepper button{width:38px;height:38px;border:0;background:transparent;font-size:1.25rem;font-weight:800;cursor:pointer}
+.stepper button:disabled{opacity:.3;cursor:not-allowed}
+.stepper output{min-width:30px;text-align:center;font-weight:900;font-size:1.15rem}
+.facepick{display:inline-flex;gap:3px;flex-wrap:wrap}
+.facepick button{padding:4px;border-radius:11px;border:2px solid transparent;background:transparent;cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;gap:2px}
+.facepick button small{font-size:.68rem;font-weight:700;color:var(--muted)}
+.facepick button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.verdict{padding:11px 14px;border-radius:12px;font-weight:600;margin-top:10px}
+.verdict.ok{background:color-mix(in srgb,var(--good) 15%,var(--card))}
+.verdict.no{background:color-mix(in srgb,var(--accent) 15%,var(--card))}
+.mins{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:6px 0 4px}
+.mins button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer}
+.mins button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--bg))}
+.mins .q{font-weight:900;font-size:1.05rem}
+.mins small{font-size:.7rem;color:var(--muted);line-height:1.2}
+@media (max-width:560px){.mins{grid-template-columns:repeat(3,1fr)}}
+.acegrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.acebox{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.acebox .row{margin:8px 0}
+.acebox .big{font-size:1.5rem;font-weight:900;color:var(--accent)}
+.arrow{font-weight:900;color:var(--muted)}
+.ctrow{display:flex;align-items:center;gap:8px;padding:6px 0}
+.ctrow+.ctrow{border-top:1px solid rgba(255,255,255,.12)}
+.ctrow .nm{width:42px;font-weight:800}
+.ctrow .dz{display:flex;gap:5px;flex-wrap:wrap;flex:1}
+.ctrow .ct{font-weight:900;font-size:1.1rem;min-width:1.5em;text-align:right}
+.outs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:10px}
+.outs>div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.95rem}
+
+/* ---------- felt table & seats ---------- */
+.felt{background:radial-gradient(ellipse at 50% 30%,var(--felt) 0%,var(--felt2) 100%);border-radius:20px;padding:14px;color:#eef6f0;box-shadow:inset 0 2px 12px rgba(0,0,0,.25)}
+.order{font-size:.85rem;opacity:.85;margin-bottom:10px}
+.seats{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.seat{background:rgba(0,0,0,.2);border:2px solid transparent;border-radius:14px;padding:10px 10px 12px;position:relative;transition:border-color .2s,opacity .2s,background .2s}
+.seat.turn{border-color:var(--gold);background:rgba(0,0,0,.3)}
+.seat.out{opacity:.45}
+.seat-head{display:flex;align-items:center;gap:8px;font-weight:800}
+.av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:.8rem;font-weight:900;color:#fff;flex:none;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.cnt{margin-left:auto;font-size:.76rem;font-weight:700;opacity:.8;white-space:nowrap}
+.seat-dice{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px;min-height:36px;align-items:center}
+.mini-cup{width:46px;height:38px;clip-path:polygon(15% 0,85% 0,100% 100%,0 100%);background:linear-gradient(90deg,#5a2a12,#a8663a 45%,#6b3517);display:inline-grid;place-items:center;color:#ffe7cf;font-weight:900;font-size:.95rem;padding-top:3px}
+.cuptxt{font-size:.8rem;font-weight:700;opacity:.85}
+.outtxt{font-size:.85rem;font-weight:700;opacity:.8}
+.badges{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.badge{display:inline-block;font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--gold);color:#241c14;white-space:nowrap}
+.badge.blue{background:#8fdcff}.badge.red{background:#ff9d88}
+.seat-note{margin-top:6px;font-size:.85rem;font-weight:800;color:#bdf3d0}
+.bubble{margin-top:10px;background:#fffdf8;color:#241c14;border-radius:12px;padding:6px 10px;font-weight:800;display:inline-block;position:relative;line-height:1.25}
+.bubble.fresh{animation:pop .3s}
+.bubble small{display:block;font-weight:600;color:#75685a;font-size:.74rem}
+.bubble::before{content:'';position:absolute;top:-6px;left:16px;border:6px solid transparent;border-top:0;border-bottom-color:#fffdf8}
+.bubble.call{background:var(--gold)}.bubble.call::before{border-bottom-color:var(--gold)}.bubble.call small{color:#5a4410}
+.bubble.cazar{background:#7fe0d4}.bubble.cazar::before{border-bottom-color:#7fe0d4}.bubble.cazar small{color:#1d5953}
+.bubble.think{background:rgba(255,255,255,.16);color:#fff;font-weight:700}.bubble.think::before{border-bottom-color:rgba(255,255,255,.16)}
+.onTable{display:flex;align-items:center;gap:6px 10px;justify-content:center;margin-top:12px;padding:10px;border-radius:14px;background:rgba(0,0,0,.22);min-height:58px;flex-wrap:wrap;text-align:center}
+.onTable .lbl{width:100%;color:rgba(255,255,255,.7)}
+.bidbig{font-weight:900;font-size:1.45rem}
+.bidtxt{text-align:left;line-height:1.2}
+.bidtxt b{display:block;font-size:1.05rem}
+.bidtxt small{opacity:.8;font-size:.8rem}
+.nobid{opacity:.7;font-weight:700}
+.result{width:100%;margin-top:4px;font-weight:800;color:#ffe6a6}
+.log{width:100%;display:flex;gap:4px 6px;flex-wrap:wrap;justify-content:center;margin-top:6px;font-size:.78rem}
+.log span{background:rgba(255,255,255,.12);padding:2px 8px;border-radius:99px}
+.log span.arr{background:none;padding:2px 0;opacity:.6}
+@media (max-width:560px){
+  .card{padding:14px}
+  .felt{padding:10px}
+  .exnav .dots{display:none}
+  .seats{grid-template-columns:1fr}
+  .seat{display:grid;grid-template-columns:86px 1fr;column-gap:8px;align-items:center;padding:8px 10px}
+  .seat-dice{gap:4px}
+  .seat-head{flex-wrap:wrap;gap:2px 8px}
+  .seat-head .cnt{margin-left:34px;flex-basis:100%}
+  .seat-dice{margin-top:0}
+  .seat .bubble,.seat .badges,.seat .seat-note{grid-column:1/-1;justify-self:start}
+}
+
+/* ---------- examples ---------- */
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px;scrollbar-width:none}
+.tabs button{white-space:nowrap;border:1.5px solid var(--line);background:var(--bg);border-radius:99px;padding:6px 13px;font-weight:800;font-size:.88rem;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.exbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.exbar .stepnav{display:flex;align-items:center;gap:6px;font-weight:800;font-size:.9rem}
+.exbar .stepnav button{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:900}
+.exbar .stepnav button:disabled{opacity:.35;cursor:not-allowed}
+.seg{display:inline-flex;background:var(--bg);border:1.5px solid var(--line);border-radius:99px;padding:3px}
+.seg button{border:0;background:transparent;padding:5px 12px;border-radius:99px;font-size:.84rem;font-weight:800;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.narr{margin-top:14px;min-height:140px}
+.narr h3{font-size:1.2rem}
+.tip{margin-top:10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--gold) 17%,var(--card));font-size:.94rem}
+.exnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.exnav .btn{white-space:nowrap}
+.dots{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}
+.dots button{width:10px;height:10px;border-radius:99px;border:0;background:var(--line);padding:0;cursor:pointer;transition:width .2s}
+.dots button.on{background:var(--accent);width:22px}
+
+/* ---------- practice game ---------- */
+.gbar{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin-bottom:10px;font-size:.88rem}
+.pill{background:var(--ink);color:var(--bg);border-radius:99px;padding:3px 10px;font-weight:800}
+.gbar .ord{color:var(--muted)}
+.gbar .linkbtn{margin-left:auto}
+.msg{margin-top:12px;padding:12px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--line);min-height:50px}
+.ctrl{margin-top:12px}
+.ctrl.waiting{opacity:.75}
+.calls{gap:8px}
+.hint{margin-top:12px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--gold) 15%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));font-size:.95rem}
+.hint p{margin:0}.hint p+p{margin-top:6px}
+
+/* ---------- cheat sheet ---------- */
+.cheat dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0}
+.cheat dt{font-weight:900;color:var(--accent)}
+.cheat dd{margin:0}
+@media (max-width:560px){.cheat dl{grid-template-columns:1fr;gap:2px}.cheat dd{margin-bottom:8px}}
+footer{max-width:860px;margin:0 auto;padding:10px 18px 50px;color:var(--muted);font-size:.86rem;text-align:center}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="kicker">Learn to play</div>
+  <h1>Cacho <span>/ Dudo</span></h1>
+  <p class="lede">The South American dice-bluffing game. Everyone hides five dice under a cup, and you bet on what’s on the <b>whole table</b>, knowing only your own dice.</p>
+  <div class="stage" id="stage">
+    <div class="dice" id="heroDice"></div>
+    <div class="cup" aria-hidden="true"><div class="cupshape"></div></div>
+  </div>
+  <button class="btn gold" id="heroShake">🎲 Shake the cacho</button>
+  <p class="herocap" id="heroCap" aria-live="polite"></p>
+</header>
+
+<nav class="toc" aria-label="Sections"><div>
+  <a href="#setup">Setup</a><a href="#faces">Faces</a><a href="#turn">Your turn</a><a href="#aces">Aces</a><a href="#rounds">Winning</a><a href="#live" class="hot">▶ Watch examples</a><a href="#play" class="hot">🎲 Practice</a><a href="#cheat">Cheat sheet</a>
+</div></nav>
+
+<main>
+
+<section id="setup">
+  <h2><span class="num">1</span>Setting up</h2>
+  <p class="sub">Two or more players. Each player gets a cup (the <i lang="es">cacho</i>) and five dice.</p>
+  <div class="grid">
+    <div class="card"><span class="emo">🎲</span><h3>Five dice each</h3><p>Everyone starts with five dice in a cup. You lose dice as the game goes on. The last player with dice wins.</p></div>
+    <div class="card"><span class="emo">👑</span><h3>Who starts?</h3><p>Everyone rolls one die. The highest roll starts, and also picks the direction of play: to the left or to the right. If there’s a tie for highest, those players roll again.</p></div>
+    <div class="card"><span class="emo">🤫</span><h3>Shake, slam, peek</h3><p>At the start of every round, everyone shakes their dice in the cup, slams it upside down on the table, and peeks at their own dice. Don’t let anyone else see yours!</p></div>
+    <div class="card"><span class="emo">🎯</span><h3>The goal</h3><p>Guess how many dice show a certain face on the <b>whole table</b>, counting everyone’s dice, when the only ones you can see are your own.</p></div>
+  </div>
+</section>
+
+<section id="faces">
+  <h2><span class="num">2</span>Every face has a name</h2>
+  <p class="sub">A bid is a <b>number</b> plus a <b>face</b> (the face is called the <i lang="es">pinta</i>). <b>“Dos trenes”</b> means “there are at least two 3s on the table, counting everyone’s dice.”</p>
+  <div class="faces" id="faceStrip"></div>
+  <p class="small muted" style="margin-top:8px">* The original rules don’t give a name for the 2s. <i lang="es">Tontos</i> is what lots of tables call them.</p>
+</section>
+
+<section id="turn">
+  <h2><span class="num">3</span>On your turn: raise, doubt, or <i lang="es">cazar</i></h2>
+  <p class="sub">The starting player makes the first bid. Then, going around the table, each player must do <b>one</b> of these three things:</p>
+  <div class="grid">
+    <div class="card"><span class="emo">⬆️</span><h3>Raise</h3><p>Make a higher bid: <b>more dice</b> (“tres trenes” after “dos trenes”), or the <b>same number of a higher face</b> (“dos perros”, “dos quinas” or “dos cenas”).</p><p>Bids only go up: after “dos trenes” you can’t say “dos tontos”.</p></div>
+    <div class="card"><span class="emo">🤨</span><h3>“¡Dudo!” (I doubt it)</h3><p>Everyone lifts their cup and counts.</p><p><b>At least</b> as many as the bid → the <b>doubter</b> loses a die.<br><b>Fewer</b> → the <b>bidder</b> loses a die.</p></div>
+    <div class="card"><span class="emo">🎯</span><h3>“¡Cazo!” (<i lang="es">cazar</i>)</h3><p>You claim the count is <b>exactly</b> what the last player bid. Everyone reveals.</p><p>Exactly right → you <b>win a die back</b>.<br>Wrong (more or fewer) → <b>you</b> lose a die.</p><p class="small muted">Most tables don’t let you go above five dice.</p></div>
+  </div>
+
+  <div class="card widget" id="rc">
+    <h3><span class="tag">Try it</span>What can you say next?</h3>
+    <p class="small muted">Set the last bid, then tap the tiles to see the smallest bid you’re allowed to make with each face. Change “You say” to test any bid.</p>
+    <div id="rcBody"></div>
+  </div>
+</section>
+
+<section id="aces">
+  <h2><span class="num">4</span>Aces are wild</h2>
+  <p class="sub">The 1s (<i lang="es">ases</i>) are a face of their own, but they <b>also count as whatever face is being bid</b>. If the bid is on 3s, every ace on the table counts as a 3.</p>
+  <div class="grid">
+    <div class="card"><span class="emo">🔽</span><h3>Switching to aces</h3><p>Aces are rarer, so you may <b>lower the number</b> when you switch to them. The minimum is half the current number plus one (with odd numbers, that works out to half rounded up).</p><p>“Siete trenes” → “cuatro ases”<br>“Ocho trenes” → “cinco ases”</p></div>
+    <div class="card"><span class="emo">🔼</span><h3>Switching back from aces</h3><p>To go from aces back to another face, you must bid at least <b>double plus one</b>.</p><p>“Dos ases” → “cinco trenes” or more.</p></div>
+    <div class="card"><span class="emo">☝️</span><h3>Bidding on aces</h3><p>When the bid itself is on aces, <b>only aces count</b>, because nothing else is wild.</p></div>
+  </div>
+
+  <div class="card widget" id="ac">
+    <h3><span class="tag">Try it</span>Ace math</h3>
+    <div id="acBody"></div>
+  </div>
+
+  <div class="card widget" id="ct">
+    <h3><span class="tag">Try it</span>Count a revealed table</h3>
+    <p class="small muted">The cups are up. Pick the bid and see how the count works, including the wild aces.</p>
+    <div class="felt" id="ctFelt" style="margin-top:10px"></div>
+    <div class="row"><span class="lbl w">The bid</span><span id="ctBid"></span><button class="btn alt" id="ctRoll" style="margin-left:auto">🎲 New roll</button></div>
+    <div id="ctOut" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="rounds">
+  <h2><span class="num">5</span>Between rounds, and how to win</h2>
+  <div class="grid">
+    <div class="card"><span class="emo">🔁</span><h3>Who starts next</h3><p>The player who just <b>lost or won</b> a die starts the next round. The direction of play never changes.</p></div>
+    <div class="card"><span class="emo">🙈</span><h3>Blind round</h3><p>When a player is down to <b>one die</b>, the round is played blind (<i lang="es">ciega</i>). Only players with a single die may look at their dice, and everyone else has to bid without looking at their own.</p><p class="small muted">Some tables only play blind once per player: the first round after they drop to one die. Agree on this before you start.</p></div>
+    <div class="card"><span class="emo">🫳</span><h3><i lang="es">Dado caído, dado perdido</i></h3><p>“Dropped die, lost die.” If one of your dice falls off the table, you lose it.</p></div>
+    <div class="card"><span class="emo">🏆</span><h3>Winning</h3><p>Lose all your dice and you’re out. The <b>last player with dice</b> is crowned the winner.</p></div>
+  </div>
+</section>
+
+<section id="live">
+  <h2><span class="num">6</span>Watch a game, step by step</h2>
+  <p class="sub">Three short example rounds with Ana, Beto and Caro. Tap <b>Next</b> to follow along. <b>👁 See everything</b> shows what’s under every cup, and <b>🙋 Ana’s view</b> shows only what Ana knows.</p>
+  <div class="card" id="ex" tabindex="-1">
+    <div class="tabs" role="tablist" id="exTabs"></div>
+    <div class="exbar">
+      <div class="stepnav"><button id="exPrev2" aria-label="Previous step">‹</button><span id="exCount"></span><button id="exNext2" aria-label="Next step">›</button></div>
+      <div class="seg" id="exSeg"><button data-m="all" aria-pressed="true">👁 See everything</button><button data-m="you" aria-pressed="false">🙋 Ana’s view</button></div>
+    </div>
+    <div class="felt">
+      <div class="order" id="exOrder"></div>
+      <div class="seats" id="exSeats"></div>
+      <div class="onTable" id="exTable"></div>
+    </div>
+    <div class="narr" id="exNarr" aria-live="polite"></div>
+    <div class="exnav">
+      <button class="btn alt" id="exPrev">◀ Back</button>
+      <div class="dots" id="exDots"></div>
+      <button class="btn red" id="exNext">Next ▶</button>
+    </div>
+  </div>
+</section>
+
+<section id="play">
+  <h2><span class="num">7</span>Your turn: play a practice game</h2>
+  <p class="sub">You against friendly bots. Your dice are face up for you, and theirs stay under the cups. Stuck? Press <b>💡 Hint</b> and it’ll walk you through the odds.</p>
+  <div class="card" id="game">
+    <div id="gsetup">
+      <div class="row"><span class="lbl">Opponents</span><div class="seg"><button data-g="opp" data-n="1" aria-pressed="false">1 bot</button><button data-g="opp" data-n="2" aria-pressed="true">2 bots</button><button data-g="opp" data-n="3" aria-pressed="false">3 bots</button></div></div>
+      <button class="btn red" data-g="start">🎲 Start a game</button>
+    </div>
+    <div id="gplay" hidden>
+      <div class="gbar" id="gbar"></div>
+      <div class="felt">
+        <div class="seats" id="gseats"></div>
+        <div class="onTable" id="gtable"></div>
+      </div>
+      <div class="msg" id="gmsg" aria-live="polite"></div>
+      <div id="gctrl"></div>
+      <div id="ghint"></div>
+    </div>
+  </div>
+</section>
+
+<section id="cheat">
+  <h2><span class="num">8</span>Cheat sheet</h2>
+  <div class="card cheat">
+    <dl>
+      <dt>Bid</dt><dd>A number + a face. It’s about <b>all</b> the dice on the table, not just yours.</dd>
+      <dt>Raise</dt><dd>More dice (any face), or the same number of a higher face.</dd>
+      <dt>Aces</dt><dd>Wild: they count toward every other face. Switching <b>to</b> aces: half the number, plus one (odd numbers: half, rounded up). Switching <b>from</b> aces: double plus one.</dd>
+      <dt>¡Dudo!</dt><dd>Count ≥ bid → the doubter loses a die. Count &lt; bid → the bidder loses a die.</dd>
+      <dt>¡Cazo!</dt><dd>Count exactly = bid → you win a die back. Anything else → you lose a die.</dd>
+      <dt>Next round</dt><dd>Whoever just lost or won a die starts.</dd>
+      <dt>Blind round</dt><dd>When someone has one die left, only players with one die may look at their dice.</dd>
+      <dt>Dado caído…</dt><dd>…dado perdido: a die that falls off the table is lost.</dd>
+      <dt>Winner</dt><dd>The last player with dice.</dd>
+    </dl>
+    <p class="small muted" style="margin-top:14px"><b>Words:</b> <i lang="es">ases</i> 1 · <i lang="es">tontos</i> 2 · <i lang="es">trenes</i> 3 · <i lang="es">perros</i> 4 · <i lang="es">quinas</i> 5 · <i lang="es">cenas</i> 6 · <i lang="es">cacho</i> = cup · <i lang="es">pinta</i> = face · <i lang="es">dudo</i> = I doubt it · <i lang="es">cazar</i> = call it exact</p>
+  </div>
+</section>
+
+</main>
+<footer>Adapted from the Spanish rules “Aprende a jugar Cacho/Dudo”. Lots of tables play slightly different house rules, so agree on them before the first roll. 🎲</footer>
+
+<script>
+(()=>{
+'use strict';
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+
+/* ================= dice, words, rules ================= */
+const PIPS={1:[4],2:[2,6],3:[2,4,6],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+const FACE={1:['as','ases'],2:['tonto','tontos'],3:['tren','trenes'],4:['perro','perros'],5:['quina','quinas'],6:['cena','cenas']};
+const ES_N=['cero','un','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte'];
+const EN_N=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen','twenty'];
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const fname=(q,f)=>FACE[f][q===1?0:1];
+const es=(q,f)=>(q===1?(f>=5?'una':'un'):(ES_N[q]||q))+' '+fname(q,f);
+const en=(q,f)=>{const n=EN_N[q]||q;return f===1?n+(q===1?' ace':' aces'):n+' '+f+(q===1?'':'s');};
+const shout=(q,f)=>'“¡'+cap(es(q,f))+'!”';
+function die(v,cls){let h='<span class="die v'+v+(cls?' '+cls:'')+'" role="img" aria-label="'+(v===1?'ace':v)+'">';for(let i=0;i<9;i++)h+=PIPS[v].includes(i)?'<i class="on"></i>':'<i></i>';return h+'</span>';}
+const r6=()=>1+Math.floor(Math.random()*6);
+const rollN=n=>Array.from({length:n},r6).sort((a,b)=>a-b);
+const matches=(d,f)=>d===f||(f!==1&&d===1);
+const countOf=(arr,f)=>arr.filter(d=>matches(d,f)).length;
+
+/* smallest legal quantity for face f after previous bid p */
+function minFor(p,f){
+  if(!p)return 1;
+  if(p.f!==1&&f!==1)return f>p.f?p.q:p.q+1;
+  if(f===1)return p.f===1?p.q+1:Math.floor(p.q/2)+1;
+  return p.q*2+1;
+}
+function acesNote(q){const m=Math.floor(q/2)+1;return q%2?'half of '+q+', rounded up = '+m:'half of '+q+', plus one = '+m;}
+function explain(p,b){
+  if(!p)return{ok:true,msg:'Opening bid: any number and face is fine.'};
+  const m=minFor(p,b.f),ok=b.q>=m;
+  if(p.f!==1&&b.f!==1){
+    if(b.f>p.f)return ok?{ok,msg:b.q===p.q?'Same number of dice, higher face. Legal.':'More dice. Legal.'}:{ok,msg:'The number of dice can’t go down. With '+FACE[b.f][1]+' you need at least '+m+'.'};
+    if(b.f===p.f)return ok?{ok,msg:'More dice of the same face. Legal.'}:{ok,msg:'Same face? Then you have to say more dice: at least '+m+'.'};
+    return ok?{ok,msg:'You raised the number of dice, so any face is fine, even a lower one. Legal.'}:{ok,msg:cap(FACE[b.f][1])+' are lower than '+FACE[p.f][1]+', so you need more dice: at least '+m+'.'};
+  }
+  if(b.f===1&&p.f!==1)return ok?{ok,msg:'Switching to aces lets you drop the number to '+acesNote(p.q)+'. Legal.'}:{ok,msg:'Switching to aces you may only drop to '+acesNote(p.q)+'.'};
+  if(b.f===1)return ok?{ok,msg:'More aces. Legal.'}:{ok,msg:'Staying on aces means saying more of them: at least '+m+'.'};
+  return ok?{ok,msg:'Leaving aces needs double plus one: '+p.q+' × 2 + 1 = '+m+'. Legal.'}:{ok,msg:'Leaving aces needs double plus one: at least '+p.q+' × 2 + 1 = '+m+'.'};
+}
+
+/* probability helpers */
+function pmf(n,k,p){if(k<0||k>n)return 0;let c=1;for(let i=1;i<=k;i++)c=c*(n-k+i)/i;return c*Math.pow(p,k)*Math.pow(1-p,n-k);}
+function tail(n,k,p){if(k<=0)return 1;let s=0;for(let i=k;i<=n;i++)s+=pmf(n,i,p);return s;}
+const pct=p=>p>0.995?'>99%':p<0.005?'<1%':Math.round(p*100)+'%';
+const fmt=x=>x.toFixed(1).replace(/\.0$/,'');
+
+/* re-render a block but keep keyboard focus on the "same" button */
+function rerender(box,fn){
+  const a=document.activeElement;let sel=null;
+  if(a&&box.contains(a)&&a.tagName==='BUTTON'){const at=[...a.attributes].filter(x=>x.name.startsWith('data-'));if(at.length)sel=at.map(x=>'['+x.name+'="'+x.value+'"]').join('');}
+  fn();
+  if(sel){const n=box.querySelector(sel);if(n&&!n.disabled)n.focus();}
+}
+
+const COLORS={Ana:'#c4432a',Beto:'#2d7dd2',Caro:'#8e5bd0',Dani:'#d98a12',You:'#1f8a8a'};
+const av=n=>'<span class="av" style="background:'+(COLORS[n]||'#777')+'">'+n[0]+'</span>';
+function bubbleHTML(s,fresh){
+  const f=fresh?' fresh':'';
+  if(s.bid)return '<div class="bubble'+f+'">'+shout(s.bid[0],s.bid[1])+'<small>'+en(s.bid[0],s.bid[1])+'</small></div>';
+  if(s.call==='dudo')return '<div class="bubble call'+f+'">“¡Dudo!”<small>I doubt it</small></div>';
+  if(s.call==='cazar')return '<div class="bubble cazar'+f+'">“¡Cazo!”<small>exactly that many</small></div>';
+  if(s.think)return '<div class="bubble think'+f+'">'+s.think+'</div>';
+  return '';
+}
+function bidBlock(b){
+  if(!b)return '<span class="nobid">No bid yet</span>';
+  return '<span class="bidbig">'+b.q+' ×</span>'+die(b.f,'md')+'<span class="bidtxt"><b>'+cap(es(b.q,b.f))+'</b><small>'+en(b.q,b.f)+(b.who?' · said by '+b.who:'')+'</small></span>';
+}
+
+/* ================= hero ================= */
+const stage=$('#stage'),heroDice=$('#heroDice'),heroCap=$('#heroCap');
+function heroShow(d){
+  heroDice.innerHTML=d.map(v=>die(v,'lg')).join('');
+  let best=2,bc=-1;for(let f=2;f<=6;f++){const c=countOf(d,f);if(c>=bc){bc=c;best=f;}}
+  const a=d.filter(x=>x===1).length;
+  heroCap.innerHTML='Under your cup: <b>'+es(bc,best)+'</b> ('+en(bc,best)+(a?', counting '+(a===1?'your wild ace':'your '+a+' wild aces'):'')+'). What’s under everyone else’s cup? Guessing that is the whole game.';
+}
+heroShow([1,3,3,5,6]);
+let heroBusy=false;
+$('#heroShake').addEventListener('click',()=>{
+  if(heroBusy)return;heroBusy=true;stage.classList.add('down');
+  setTimeout(()=>stage.classList.add('shaking'),380);
+  setTimeout(()=>{stage.classList.remove('shaking');heroShow(rollN(5));stage.classList.remove('down');heroBusy=false;},1300);
+});
+
+/* ================= faces strip ================= */
+const FACE_EN={1:'aces · wild!',2:'twos *',3:'threes',4:'fours',5:'fives',6:'sixes'};
+$('#faceStrip').innerHTML=[1,2,3,4,5,6].map(f=>'<div class="face'+(f===1?' ace':'')+'">'+die(f,'lg')+'<b lang="es">'+cap(FACE[f][1])+'</b><small>'+FACE_EN[f]+'</small></div>').join('');
+
+/* ================= widget: what can you say next ================= */
+const RC={prev:{q:2,f:3},mine:{q:2,f:2}};
+const PRESETS={'2,3':{q:2,f:2},'7,3':{q:4,f:1},'8,3':{q:5,f:1},'2,1':{q:5,f:3}};
+function stepper(attr,k,q,max){return '<div class="stepper"><button '+attr+'="'+k+'-" aria-label="fewer"'+(q<=1?' disabled':'')+'>−</button><output>'+q+'</output><button '+attr+'="'+k+'+" aria-label="more"'+(q>=max?' disabled':'')+'>+</button></div>';}
+function facepick(attr,k,f){return '<div class="facepick">'+[1,2,3,4,5,6].map(x=>'<button '+attr+'="'+k+'" data-f="'+x+'" aria-pressed="'+(x===f)+'" aria-label="'+FACE[x][1]+'">'+die(x,'sm')+'</button>').join('')+'</div>';}
+function rcRender(){
+  const p=RC.prev,m=RC.mine,ex=explain(p,m);
+  let h='<div class="row"><span class="lbl w">Last bid</span>'+stepper('data-rc','prev',p.q,30)+'<span class="x">×</span>'+facepick('data-rcf','prev',p.f)+'<span class="phrase">'+shout(p.q,p.f)+'</span></div>';
+  h+='<div class="row"><span class="lbl w">Examples</span>'+Object.keys(PRESETS).map(k=>{const [q,f]=k.split(',').map(Number);return '<button class="chip" data-pre="'+k+'">'+cap(es(q,f))+'</button>';}).join('')+'</div>';
+  h+='<div class="lbl">Smallest bid you could say next, for each face</div><div class="mins">'+[1,2,3,4,5,6].map(f=>{const q=minFor(p,f);return '<button data-min="'+f+'" class="'+(m.f===f&&m.q===q?'on':'')+'"><span class="q">'+q+' ×</span>'+die(f,'sm')+'<small>'+es(q,f)+'</small></button>';}).join('')+'</div>';
+  h+='<div class="row"><span class="lbl w">You say</span>'+stepper('data-rc','mine',m.q,30)+'<span class="x">×</span>'+facepick('data-rcf','mine',m.f)+'<span class="phrase">'+shout(m.q,m.f)+'</span></div>';
+  h+='<div class="verdict '+(ex.ok?'ok':'no')+'" aria-live="polite">'+(ex.ok?'✅ ':'❌ ')+ex.msg+'</div>';
+  $('#rcBody').innerHTML=h;
+}
+$('#rcBody').addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t||t.disabled)return;
+  rerender($('#rcBody'),()=>{
+    const d=t.dataset;
+    if(d.rc){const k=d.rc.slice(0,-1),s=d.rc.endsWith('+')?1:-1;RC[k].q=Math.min(30,Math.max(1,RC[k].q+s));}
+    else if(d.rcf){RC[d.rcf].f=+d.f;}
+    else if(d.min){const f=+d.min;RC.mine={q:minFor(RC.prev,f),f};}
+    else if(d.pre){const [q,f]=d.pre.split(',').map(Number);RC.prev={q,f};RC.mine={...PRESETS[d.pre]};}
+    rcRender();
+  });
+});
+rcRender();
+
+/* ================= widget: ace math ================= */
+const AC={a:7,b:2};
+function acRender(){
+  const m=Math.floor(AC.a/2)+1,n=AC.b*2+1;
+  $('#acBody').innerHTML='<div class="acegrid">'+
+    '<div class="acebox"><div class="lbl">Into aces</div><div class="row">'+stepper('data-ac','a',AC.a,20)+'<span>'+fname(AC.a,3)+'</span><span class="arrow">→</span><span>at least</span><span class="big">'+m+'</span><span>'+fname(m,1)+'</span></div>'+
+    '<p class="small muted">'+(AC.a%2?'Odd number: half of '+AC.a+', rounded up':'Even number: half of '+AC.a+', plus one')+' = '+m+'. So after “'+es(AC.a,3)+'” you may say “'+es(m,1)+'”.</p></div>'+
+    '<div class="acebox"><div class="lbl">Out of aces</div><div class="row">'+stepper('data-ac','b',AC.b,9)+'<span>'+fname(AC.b,1)+'</span><span class="arrow">→</span><span>at least</span><span class="big">'+n+'</span><span>'+fname(n,3)+'</span></div>'+
+    '<p class="small muted">Double plus one: '+AC.b+' × 2 + 1 = '+n+'. After “'+es(AC.b,1)+'” you need at least “'+es(n,3)+'” (or any other face).</p></div></div>';
+}
+$('#acBody').addEventListener('click',e=>{
+  const t=e.target.closest('button[data-ac]');if(!t||t.disabled)return;
+  rerender($('#acBody'),()=>{const k=t.dataset.ac[0],s=t.dataset.ac.endsWith('+')?1:-1;AC[k]=Math.max(1,Math.min(k==='a'?20:9,AC[k]+s));acRender();});
+});
+acRender();
+
+/* ================= widget: count the table ================= */
+const CT={dice:{Ana:[1,3,3,5,6],Beto:[1,2,3,4,4],Caro:[2,3,5,5,6]},q:5,f:3};
+function ctRender(){
+  const all=[].concat(...Object.values(CT.dice)),c=countOf(all,CT.f),aces=all.filter(d=>d===1).length,real=all.filter(d=>d===CT.f).length,q=CT.q;
+  $('#ctFelt').innerHTML=Object.entries(CT.dice).map(([n,a])=>'<div class="ctrow">'+av(n)+'<span class="nm">'+n+'</span><span class="dz">'+a.map(v=>die(v,'sm '+(v===CT.f?'match':(CT.f!==1&&v===1?'wild':'dim')))).join('')+'</span><span class="ct">'+countOf(a,CT.f)+'</span></div>').join('');
+  $('#ctBid').innerHTML=stepper('data-ct','q',q,15)+' <span class="x">×</span> '+facepick('data-ctf','f',CT.f)+' <span class="phrase">'+shout(q,CT.f)+'</span>';
+  const breakdown=CT.f===1?'<b>'+c+' '+fname(c,1)+'</b> on the table. The bid is on aces, so only aces count.':real+' real '+CT.f+(real===1?'':'s')+' + '+aces+' wild '+(aces===1?'ace':'aces')+' = <b>'+c+' '+fname(c,CT.f)+'</b> on the table.';
+  $('#ctOut').innerHTML='<div class="verdict ok" style="margin-top:0">🔍 '+breakdown+'</div><div class="outs">'+
+    '<div><b>If the next player said “¡Dudo!”</b><br>'+(c>=q?c+' is at least '+q+', so the bid was good. The <b>doubter</b> loses a die.':'Only '+c+', fewer than '+q+'. The <b>bidder</b> loses a die.')+'</div>'+
+    '<div><b>If the next player said “¡Cazo!”</b><br>'+(c===q?'Exactly '+q+'! The caller <b>wins a die back</b>.':c+' isn’t exactly '+q+', so the caller <b>loses a die</b>.')+'</div></div>';
+}
+$('#ctBid').addEventListener('click',e=>{
+  const t=e.target.closest('button');if(!t||t.disabled)return;
+  rerender($('#ctBid'),()=>{if(t.dataset.ct)CT.q=Math.max(1,Math.min(15,CT.q+(t.dataset.ct.endsWith('+')?1:-1)));else if(t.dataset.ctf)CT.f=+t.dataset.f;ctRender();});
+});
+$('#ctRoll').addEventListener('click',()=>{for(const k in CT.dice)CT.dice[k]=rollN(5);ctRender();});
+ctRender();
+
+/* ================= step-by-step examples ================= */
+const R1={Ana:[1,3,3,5,6],Beto:[1,2,3,4,4],Caro:[2,3,5,5,6]};
+const R2={Ana:[1,2,3,6],Beto:[2,4,6,6],Caro:[1,1,4,5]};
+const R3={Ana:[1,5],Beto:[3],Caro:[]};
+const EX=[
+{tab:'1 · A first round',order:'Beto → Caro → Ana',steps:[
+ {title:'Who starts?',view:'start',dice:{Ana:[4],Beto:[6],Caro:[2]},mark:{Beto:'👑 Highest'},
+  text:`Everyone rolls <b>one</b> die. Beto rolls a 6, the highest, so <b>Beto starts</b>. He also picks the direction of play: he goes to his left, so turns run <b>Beto → Caro → Ana</b> and then back to Beto.`,
+  tip:`Tie for the highest roll? Those players roll again.`},
+ {title:'Shake, slam, peek',dice:R1,
+  text:`Everyone shakes their five dice in the <i lang="es">cacho</i> (the cup), slams it upside down on the table and peeks underneath, without letting anyone else see. Now there are <b>15 dice</b> on the table, and each player knows only their own 5.`,
+  tip:`Switch between <b>👁 See everything</b> and <b>🙋 Ana’s view</b> (above the table) to see how little one player really knows.`},
+ {title:'Beto opens: “dos trenes”',act:{who:'Beto',bid:[2,3]},
+  text:`Beto has a 3 and an ace. <b>Aces are wild</b>, so they count as whatever face is being bid, which means he already has two 3s. He opens with a safe bid: <b>“dos trenes”</b>, “there are at least two 3s on the whole table.”`,
+  tip:`A bid is always <b>how many</b> + <b>which face</b> (the <i lang="es">pinta</i>), and it’s about <b>all</b> the dice on the table, not just yours.`},
+ {title:'Caro raises the face',act:{who:'Caro',bid:[2,5]},
+  text:`Caro has to go higher. She could say more dice (“tres trenes”), or keep it at <b>two</b> and name a <b>higher face</b>. She has two 5s, so she says <b>“dos quinas”</b>. That’s the same number with a higher face, so it’s legal.`,
+  tip:`Not legal: “dos tontos” (two 2s). The same number with a lower face would be going <i>down</i>.`},
+ {title:'Ana raises the number',act:{who:'Ana',bid:[4,3]},
+  text:`Ana has 3, 3 and an ace, which makes three <i lang="es">trenes</i> on her own! She says <b>“cuatro trenes”</b>. Because she raised the <b>number of dice</b>, she’s allowed to go back to a lower face.`,
+  tip:`She only needs one more 3 (or ace) among the 10 dice she can’t see. Pretty safe.`},
+ {title:'Beto pushes it',act:{who:'Beto',bid:[5,3]},
+  text:`Beto has two <i lang="es">trenes</i>. Ana sounded confident about 3s, so he goes one higher: <b>“cinco trenes”</b>.`},
+ {title:'Caro: “¡Dudo!”',act:{who:'Caro',call:'dudo'},
+  text:`Caro has just one 3 and no aces. Five sounds like too many to her, so instead of raising she calls <b>“¡Dudo!”</b> (“I doubt it”). The bidding stops and <b>everyone lifts their cup</b>.`,
+  tip:`On your turn you always have three choices: <b>raise</b>, <b>dudo</b> (doubt) or <b>cazar</b> (see example 2).`},
+ {title:'Count them up',view:'reveal',reveal:3,result:'6 trenes on the table · the bid was 5',
+  text:`Count every 3 <b>and every ace</b>: Ana 3 + Beto 2 + Caro 1 = <b>6 trenes</b>. The bid said at least five and there are six, so the bid was good. <b>Caro doubted wrong, so she loses a die.</b>`,
+  tip:`At least as many as the bid → the <b>doubter</b> loses a die. Fewer → the <b>bidder</b> loses a die.`},
+ {title:'Caro loses a die',view:'reveal',reveal:3,dice:{Ana:R1.Ana,Beto:R1.Beto,Caro:[2,3,5,5]},change:{Caro:-1},result:'Caro: 5 → 4 dice',
+  text:`Caro sets one die aside and plays on with four. Whoever loses (or wins) a die <b>starts the next round</b>, so Caro will open next time.`,
+  tip:`If Caro had said <b>cazar</b> (“exactly five”), she’d have lost a die too, because there were six.`}
+]},
+{tab:'2 · Aces & cazar',order:'Caro → Ana → Beto',steps:[
+ {title:'A few rounds later',dice:R2,
+  text:`Everyone is down to <b>4 dice</b>, so there are 12 on the table. Caro lost a die last round, so <b>she starts</b>. The direction stays the same, so it’s Caro → Ana → Beto.`},
+ {title:'Caro opens: “dos cenas”',act:{who:'Caro',bid:[2,6]},
+  text:`Caro has no 6s at all. But she has <b>two aces</b>, and aces count as any face, so <b>“dos cenas”</b> (two 6s) is already true with just her own dice.`},
+ {title:'Ana: “tres cenas”',act:{who:'Ana',bid:[3,6]},
+  text:`Ana has a 6 and an ace, so that’s two <i lang="es">cenas</i>. She raises by one: <b>“tres cenas”</b>.`},
+ {title:'Beto: “cuatro cenas”',act:{who:'Beto',bid:[4,6]},
+  text:`Beto has two real 6s. After what he’s heard so far, he goes up to <b>“cuatro cenas”</b>.`},
+ {title:'Caro switches to aces',act:{who:'Caro',bid:[3,1]},
+  text:`Caro switches the bid to <b>aces</b>. In a bid on aces only aces count, so they’re rarer, and that’s why you may <b>lower the number</b>. Half of 4 is 2, plus one makes <b>at least 3 aces</b>. She has two herself, so she says <b>“tres ases”</b>.`,
+  tip:`Switching to aces: with an odd number, take half and round up (“siete trenes” → “cuatro ases”). With an even number, take half plus one (“ocho trenes” → “cinco ases”).`},
+ {title:'Ana’s options',turn:'Ana',
+  text:`Ana has one ace. What can she do?<ul><li><b>More aces</b>: “cuatro ases” or higher.</li><li><b>Back to another face</b>: that needs <b>double plus one</b>, so 3 × 2 + 1 = 7, like “siete cenas”.</li><li><b>Dudo</b>: “there are fewer than three aces.”</li><li><b>Cazar</b>: “there are <b>exactly</b> three aces.”</li></ul>Her thinking: Caro wouldn’t jump to aces without a couple of them. Two from Caro plus her own one makes three. Exactly three.`},
+ {title:'Ana: “¡Cazo!”',act:{who:'Ana',call:'cazar'},
+  text:`Ana goes for <b>cazar</b>: she claims there are <b>exactly</b> three aces, not more and not less. Cups up!`},
+ {title:'Count the aces',view:'reveal',reveal:1,result:'3 aces on the table · the bid was 3',
+  text:`The bid is on aces, so nothing is wild and you <b>count only the aces</b>: Caro 2 + Ana 1 + Beto 0 = <b>3</b>. Exactly three! Ana got it right.`},
+ {title:'Ana wins a die back',view:'reveal',reveal:1,dice:{Ana:[1,2,3,6,4],Beto:R2.Beto,Caro:R2.Caro},change:{Ana:1},result:'Ana: 4 → 5 dice',
+  text:`A correct <i lang="es">cazar</i> <b>wins a die back</b>, so Ana is back up to 5. She gained a die, so she starts the next round.`,
+  tip:`If there had been 2 aces, or 4, Ana would have <b>lost</b> a die instead. Cazar is risky, but it’s the only way to win dice back.`}
+]},
+{tab:'3 · Blind endgame',order:'Beto → Ana',steps:[
+ {title:'The endgame',dice:R3,out:['Caro'],
+  text:`Caro is out of dice. Ana has <b>2</b> left. Beto just lost a die and is down to <b>1</b>, and because he lost it, <b>Beto starts</b>.`,
+  tip:`Remember <i lang="es">“dado caído, dado perdido”</i>: if a die falls off the table, you lose it. Careful when you slam that cup!`},
+ {title:'A blind round',blind:['Ana'],
+  text:`Someone has <b>only one die</b>, so this round is played <b>blind</b> (<i lang="es">ciega</i>): only players with a single die may look at their dice. Beto peeks at his one die. <b>Ana has to bid without looking at her own dice.</b>`,
+  tip:`Tap <b>🙋 Ana’s view</b>: she can’t see any dice at all, not even her own.`},
+ {title:'Beto: “un tren”',act:{who:'Beto',bid:[1,3]},
+  text:`Beto sees a 3 under his cup. With only 3 dice on the table, <b>“un tren”</b> is a sure thing for him.`},
+ {title:'Ana raises, blind',act:{who:'Ana',bid:[2,3]},
+  text:`Ana can’t see a thing, but Beto probably bid what he has, so doubting him looks risky. She raises: <b>“dos trenes”</b>. For that to be true, one of her two hidden dice has to be a 3 <i>or an ace</i>, which is roughly a 56% chance.`},
+ {title:'Beto: “¡Dudo!”',act:{who:'Beto',call:'dudo'},
+  text:`Beto only knows about one 3 (his own). Ana is bidding blind, so he figures she’s bluffing and calls <b>“¡Dudo!”</b>.`},
+ {title:'Reveal',view:'reveal',reveal:3,result:'2 trenes on the table · the bid was 2',
+  text:`Ana’s ace is wild, so it counts as a 3! Beto 1 + Ana 1 = <b>2 trenes</b>. The bid holds, so <b>Beto loses a die</b>, and it’s his last one.`},
+ {title:'We have a winner!',view:'reveal',reveal:3,dice:{Ana:[1,5],Beto:[],Caro:[]},change:{Beto:-1},out:['Caro','Beto'],crown:'Ana',result:'🏆 Ana wins!',
+  text:`Beto is out of dice. <b>Ana is the last player with dice left, so she wins the game!</b> 🏆<br><br>Now try it yourself in the practice game below.`}
+]}
+];
+const SEATS=['Ana','Beto','Caro'];
+let exI=0,exS=0,exMode='all';
+function exState(){
+  const ex=EX[exI];let dice={},bid=null,order=ex.order,out=[],blind=[];
+  for(let j=0;j<=exS;j++){const s=ex.steps[j];if(s.dice)dice=s.dice;if(s.act&&s.act.bid)bid={who:s.act.who,q:s.act.bid[0],f:s.act.bid[1]};if(s.order)order=s.order;if(s.out)out=s.out;if(s.blind)blind=s.blind;}
+  const s=ex.steps[exS];return{ex,s,dice,bid,order,out,blind,view:s.view||'hidden'};
+}
+function exSeat(name,st){
+  const s=st.s,arr=st.dice[name]||[],out=st.out.includes(name),blind=st.blind.includes(name),ch=(s.change||{})[name]||0,v=st.view;
+  const turn=(s.act&&s.act.who===name)||s.turn===name;
+  let dz='',badges='',note='',bub='';
+  if(!arr.length&&!ch)dz='<span class="outtxt">Out of dice</span>';
+  else if(v==='start'||v==='reveal'){
+    dz=arr.map((d,k)=>{let c='sm';if(v==='reveal'&&s.reveal)c+=d===s.reveal?' match':(s.reveal!==1&&d===1?' wild':' dim');if(ch>0&&k===arr.length-1)c+=' new';return die(d,c);}).join('');
+    if(ch<0)dz+='<span class="die sm ghost" role="img" aria-label="lost die">✕</span>';
+    if(v==='reveal'&&s.reveal&&arr.length){const k=countOf(arr,s.reveal);note='<div class="seat-note">'+k+' '+fname(k,s.reveal)+'</div>';}
+  }else{
+    const isAna=name==='Ana';
+    if(exMode==='all')dz=arr.map(d=>die(d,'sm peek')).join('');
+    else if(isAna&&!blind)dz=arr.map(d=>die(d,'sm')).join('');
+    else dz='<span class="mini-cup">'+(isAna?'?':arr.length)+'</span>'+(isAna?'<span class="cuptxt">can’t look!</span>':'');
+    if(st.blind.length)badges+=blind?'<span class="badge red">🙈 can’t look</span>':'<span class="badge blue">👁 may look</span>';
+  }
+  if(s.mark&&s.mark[name])badges+='<span class="badge">'+s.mark[name]+'</span>';
+  if(s.crown===name)badges+='<span class="badge">🏆 Winner</span>';
+  if(ch>0)badges+='<span class="badge blue">+1 die</span>';
+  if(ch<0)badges+='<span class="badge red">−1 die</span>';
+  if(s.act&&s.act.who===name)bub=bubbleHTML(s.act,true);
+  else if(s.turn===name)bub=bubbleHTML({think:'🤔 thinking…'},true);
+  const n=arr.length,cnt=v==='start'?'':(out?'out':n+(n===1?' die':' dice'));
+  return '<div class="seat'+(turn?' turn':'')+(out&&!ch?' out':'')+'"><div class="seat-head">'+av(name)+'<span>'+name+'</span><span class="cnt">'+cnt+'</span></div><div class="seat-dice">'+dz+'</div>'+note+(badges?'<div class="badges">'+badges+'</div>':'')+bub+'</div>';
+}
+function exRender(){
+  const st=exState(),{ex,s}=st,last=exS===ex.steps.length-1;
+  $('#exTabs').innerHTML=EX.map((e,i)=>'<button role="tab" aria-selected="'+(i===exI)+'" data-i="'+i+'">'+e.tab+'</button>').join('');
+  $$('#exSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===exMode));
+  $('#exCount').textContent='Step '+(exS+1)+' of '+ex.steps.length;
+  $('#exOrder').innerHTML='Play goes: <b>'+st.order+'</b> ↻';
+  $('#exSeats').innerHTML=SEATS.map(n=>exSeat(n,st)).join('');
+  $('#exTable').innerHTML=st.view==='start'?'<span class="lbl">Everyone rolls one die: highest starts</span>':'<span class="lbl">The bid on the table</span>'+bidBlock(st.bid)+(s.result?'<div class="result">'+s.result+'</div>':'');
+  $('#exNarr').innerHTML='<h3>'+s.title+'</h3><div>'+s.text+'</div>'+(s.tip?'<div class="tip">💡 '+s.tip+'</div>':'');
+  $('#exDots').innerHTML=ex.steps.map((_,i)=>'<button class="'+(i===exS?'on':'')+'" data-s="'+i+'" aria-label="Step '+(i+1)+'"></button>').join('');
+  $('#exPrev').disabled=$('#exPrev2').disabled=exS===0;
+  $('#exNext2').disabled=last;
+  $('#exNext').textContent=!last?'Next ▶':exI<EX.length-1?'Next example ▶':'Play it yourself ▶';
+}
+function exGo(d){
+  const ex=EX[exI];
+  if(d<0){if(exS>0)exS--;}
+  else if(exS<ex.steps.length-1)exS++;
+  else if(exI<EX.length-1){exI++;exS=0;}
+  else{$('#play').scrollIntoView({behavior:'smooth'});return;}
+  exRender();
+}
+$('#exTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;exI=+b.dataset.i;exS=0;exRender();});
+$('#exSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;exMode=b.dataset.m;exRender();});
+$('#exDots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;exS=+b.dataset.s;exRender();});
+$('#exPrev').addEventListener('click',()=>exGo(-1));
+$('#exPrev2').addEventListener('click',()=>exGo(-1));
+$('#exNext').addEventListener('click',()=>exGo(1));
+$('#exNext2').addEventListener('click',()=>exGo(1));
+$('#ex').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){exGo(1);}else if(e.key==='ArrowLeft'){exGo(-1);}});
+exRender();
+
+/* ================= practice game ================= */
+const NAMES=['You','Beto','Caro','Dani'];
+const G={gen:0,phase:'setup',opp:2,players:[],dir:1,starter:0,roundStarter:0,turn:0,bid:null,log:[],blind:false,round:0,sel:{q:1,f:3},hint:false,reveal:null,thinking:null,rolls:[],tieNote:'',needDir:false,why:'',fresh:null,anim:false};
+const P=i=>G.players[i];
+const nm=i=>P(i).name;
+const nmL=i=>i===0?'you':P(i).name;
+const vb=(i,a,b)=>i===0?a:b;
+const totalDice=()=>G.players.reduce((s,p)=>s+(p.out?0:p.n),0);
+const canSee=p=>!G.blind||p.n===1;
+function nextActive(i){const L=G.players.length;let j=i;for(let k=0;k<L;k++){j=(j+G.dir+L)%L;if(!P(j).out)return j;}return i;}
+function orderText(from){let j=P(from).out?nextActive(from):from;const s=j,seq=[];do{seq.push(nm(j));j=nextActive(j);}while(j!==s&&seq.length<6);return seq.join(' → ');}
+function joinNames(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1];}
+const setMsg=m=>{$('#gmsg').innerHTML=m;};
+
+/* what player i knows */
+function view(i){
+  const p=P(i),total=totalDice(),see=canSee(p),own=see?p.dice:[],unk=total-own.length;
+  const known=f=>countOf(own,f),pr=f=>f===1?1/6:1/3;
+  return{total,see,own,unk,known,
+    pTrue:(q,f)=>tail(unk,q-known(f),pr(f)),
+    pExact:(q,f)=>pmf(unk,q-known(f),pr(f)),
+    expect:f=>known(f)+unk*pr(f)};
+}
+function openingBid(v,rnd){
+  let best=null;
+  for(let f=2;f<=6;f++){
+    let q=1;while(q<v.total&&v.pTrue(q+1,f)>=0.75)q++;
+    const sc=q+v.known(f)*0.1+(rnd?Math.random()*0.6:f*0.01);
+    if(!best||sc>best.sc)best={q,f,sc};
+  }
+  if(rnd&&best.q>1&&Math.random()<0.35)best.q--;
+  return{q:best.q,f:best.f};
+}
+function pickRaise(v,prev,rnd){
+  let best=null;
+  for(let f=1;f<=6;f++){
+    const q=minFor(prev,f);if(q>v.total)continue;
+    const p=v.pTrue(q,f),s=p-(f===1?0.03:0)+(rnd?(Math.random()-0.5)*0.08:0);
+    if(!best||s>best.s)best={q,f,p,s};
+  }
+  if(best&&rnd&&Math.random()<0.15&&best.q<v.total&&v.pTrue(best.q+1,best.f)>0.6){best.q++;best.p=v.pTrue(best.q,best.f);}
+  return best;
+}
+function botDecide(i){
+  const v=view(i),b=G.bid;
+  if(!b)return{bid:openingBid(v,true)};
+  const pT=v.pTrue(b.q,b.f),pE=v.pExact(b.q,b.f),r=pickRaise(v,b,true);
+  const noise=()=>(Math.random()-0.5)*0.12;
+  const sD=(1-pT)+noise(),sR=r?r.p+0.06+noise():-1,sC=pE*(P(i).n<5?1.2:0.8)+noise();
+  if(pE>0.2&&sC>sD&&sC>sR)return{call:'cazar'};
+  if(sD>=sR)return{call:'dudo'};
+  return{bid:{q:r.q,f:r.f}};
+}
+function defaultSel(){
+  const b=G.bid,me=P(0),tot=Math.max(1,totalDice());
+  if(me.out)return{q:1,f:3};
+  if(!b){
+    if(!canSee(me)){const o=openingBid(view(0),false);return{q:Math.min(o.q,tot),f:o.f};}
+    let f=3,k=-1;for(let x=2;x<=6;x++){const c=countOf(me.dice,x);if(c>=k){k=c;f=x;}}
+    return{q:Math.max(1,Math.min(k,tot)),f};
+  }
+  return{q:Math.max(1,Math.min(minFor(b,b.f),tot)),f:b.f};
+}
+
+function newGame(){
+  G.gen++;
+  G.players=NAMES.slice(0,G.opp+1).map((name,i)=>({name,me:i===0,n:5,dice:[],out:false,say:null}));
+  G.round=0;G.bid=null;G.log=[];G.reveal=null;G.blind=false;G.thinking=null;G.hint=false;G.fresh=null;
+  let cont=G.players.map((p,i)=>i);const rolls=[],ties=[];
+  for(;;){cont.forEach(i=>rolls[i]=r6());const mx=Math.max(...cont.map(i=>rolls[i]));const top=cont.filter(i=>rolls[i]===mx);if(top.length===1){G.starter=top[0];break;}ties.push(top.map(nm));cont=top;}
+  G.rolls=rolls;
+  G.tieNote=ties.length?'Tie for highest, so '+ties.map(t=>joinNames(t)).join(', then ')+' rolled again. ':'';
+  G.needDir=G.starter===0&&G.players.length>2;
+  if(!G.needDir)G.dir=Math.random()<0.5?1:-1;
+  G.why='rolled highest';G.phase='startroll';
+  G.anim=true;render();G.anim=false;
+}
+function startMsg(){
+  const s=G.starter;let m=G.tieNote;
+  if(s===0){m+='<b>You rolled highest, so you start!</b> ';m+=G.needDir?'You also choose the direction of play: who goes after you?':(G.players.length>2?'Turn order: '+orderText(0)+' ↻':'');}
+  else m+='<b>'+nm(s)+' rolled highest</b>, so '+nm(s)+' starts and picks the direction: '+orderText(s)+' ↻';
+  return m;
+}
+function startRound(){
+  G.round++;G.phase='bid';G.bid=null;G.log=[];G.reveal=null;G.thinking=null;G.fresh=null;
+  G.players.forEach(p=>{p.dice=p.out?[]:rollN(p.n);p.say=null;});
+  const act=G.players.filter(p=>!p.out);
+  G.blind=act.some(p=>p.n===1)&&act.some(p=>p.n>1);
+  if(P(G.starter).out)G.starter=nextActive(G.starter);
+  G.roundStarter=G.turn=G.starter;G.sel=defaultSel();
+  let m='<b>Round '+G.round+'.</b> '+nm(G.turn)+' '+vb(G.turn,'start','starts')+' ('+G.why+').';
+  if(G.blind){
+    const ones=act.filter(p=>p.n===1).map(p=>p.me?'you':p.name),me=P(0);
+    m+='<br>🙈 <b>Blind round!</b> '+cap(joinNames(ones))+' '+(ones.length===1&&ones[0]!=='you'?'has':'have')+' just one die, so only players with one die may look at their dice. '+(me.out?'':me.n>1?'<b>You can’t look at your own dice this round.</b>':'You can look at your die, but the others are bidding blind.');
+  }
+  if(G.turn===0&&!P(0).out)m+='<br>👉 <b>Your turn:</b> make the opening bid.';
+  setMsg(m);
+  G.anim=true;queueBot();G.anim=false;
+}
+function queueBot(){
+  if(G.phase!=='bid'||G.turn===0){render();return;}
+  const i=G.turn,gen=G.gen;G.thinking=i;render();
+  setTimeout(()=>{if(gen!==G.gen||G.phase!=='bid'||G.turn!==i)return;G.thinking=null;act(i,botDecide(i));},900+Math.random()*700);
+}
+function act(i,a){
+  const p=P(i);G.fresh=i;
+  if(a.bid){
+    const{q,f}=a.bid;G.bid={by:i,q,f};p.say={bid:[q,f]};G.log.push([i,q,f]);G.turn=nextActive(i);
+    let m=nm(i)+' '+vb(i,'say','says')+' <b>'+shout(q,f)+'</b> ('+en(q,f)+').';
+    if(G.turn===0){m+='<br>👉 <b>Your turn:</b> raise the bid, or call <b>¡Dudo!</b> or <b>¡Cazo!</b>';G.sel=defaultSel();}
+    setMsg(m);queueBot();
+  }else{p.say={call:a.call};resolve(i,a.call);}
+}
+function resolve(ci,type){
+  const b=G.bid,all=G.players.flatMap(p=>p.dice),c=countOf(all,b.f);
+  let loser=null,gainer=null,capped=false;
+  let m=nm(ci)+' '+vb(ci,'call','calls')+' <b>'+(type==='dudo'?'“¡Dudo!”':'“¡Cazo!”')+'</b> on '+shout(b.q,b.f)+'. Cups up! ';
+  const there='There '+(c===1?'is':'are')+' <b>'+c+'</b>'+(b.f!==1?' (aces included)':'');
+  if(type==='dudo'){
+    if(c>=b.q){loser=ci;m+=there+', which is at least '+b.q+', so the bid was good. <b>'+nm(ci)+' '+vb(ci,'lose','loses')+' a die.</b>';}
+    else{loser=b.by;m+=there+', fewer than '+b.q+'! <b>'+nm(b.by)+' '+vb(b.by,'lose','loses')+' a die</b> for bidding too high.';}
+  }else{
+    if(c===b.q){gainer=ci;capped=P(ci).n>=5;m+=there+', exactly right! <b>'+nm(ci)+' '+(capped?vb(ci,'already have','already has')+' five dice, so no extra one':vb(ci,'win','wins')+' a die back')+'.</b>';}
+    else{loser=ci;m+=there+', not exactly '+b.q+'. <b>'+nm(ci)+' '+vb(ci,'lose','loses')+' a die.</b>';}
+  }
+  if(loser!==null){const p=P(loser);p.n--;if(!p.n){p.out=true;m+=' '+(loser===0?'You are':nm(loser)+' is')+' out of dice!';}}
+  if(gainer!==null&&!capped)P(gainer).n++;
+  const who=loser!==null?loser:gainer;
+  G.starter=who;G.why=loser!==null?'lost a die':capped?'called cazar right':'won a die back';
+  if(P(who).out){G.starter=nextActive(who);G.why='next in line after '+nmL(who);}
+  G.reveal={f:b.f,loser,gainer,capped};
+  const left=G.players.filter(p=>!p.out);
+  if(left.length===1){G.phase='over';m+='<br>🏆 <b>'+(left[0].me?'You win the game! ¡Bien jugado!':left[0].name+' wins the game!')+'</b>';}
+  else{G.phase='reveal';m+='<br>'+cap(nmL(G.starter))+' '+vb(G.starter,'start','starts')+' the next round.';}
+  setMsg(m);render();
+}
+
+function gSeat(p,i){
+  const R=G.reveal,ph=G.phase,turn=ph==='bid'&&G.turn===i;
+  let dz='',badges='',note='',bub='';
+  if(ph==='startroll'){dz=die(G.rolls[i],'md'+(G.anim?' rolling':''));if(i===G.starter)badges+='<span class="badge">👑 Highest</span>';}
+  else if(ph==='reveal'||ph==='over'){
+    if(p.dice.length){dz=p.dice.map(v=>die(v,'sm '+(v===R.f?'match':(R.f!==1&&v===1?'wild':'dim')))).join('');const k=countOf(p.dice,R.f);note='<div class="seat-note">'+k+' '+fname(k,R.f)+'</div>';}
+    else dz='<span class="outtxt">out</span>';
+    if(R.loser===i){dz+='<span class="die sm ghost" role="img" aria-label="lost die">✕</span>';badges+='<span class="badge red">−1 die</span>';}
+    if(R.gainer===i&&!R.capped)badges+='<span class="badge blue">+1 die</span>';
+    if(ph==='over'&&!p.out)badges+='<span class="badge">🏆 Winner</span>';
+  }else{
+    if(p.out)dz='<span class="outtxt">out</span>';
+    else if(p.me)dz=canSee(p)?p.dice.map(v=>die(v,G.anim?'rolling':'')).join(''):'<span class="mini-cup">?</span><span class="cuptxt">no peeking!</span>';
+    else dz='<span class="mini-cup">'+p.n+'</span>';
+    if(G.blind&&!p.out)badges+=p.n===1?'<span class="badge blue">👁 may look</span>':'<span class="badge red">🙈 can’t look</span>';
+  }
+  if(G.thinking===i)bub=bubbleHTML({think:'🤔 thinking…'},true);
+  else if(p.say&&ph!=='startroll')bub=bubbleHTML(p.say,G.fresh===i);
+  const cnt=ph==='startroll'?'':p.out?'out':p.n+(p.n===1?' die':' dice');
+  return '<div class="seat'+(turn?' turn':'')+(p.out&&!(R&&R.loser===i)?' out':'')+'"><div class="seat-head">'+av(p.name)+'<span>'+p.name+'</span><span class="cnt">'+cnt+'</span></div><div class="seat-dice">'+dz+'</div>'+note+(badges?'<div class="badges">'+badges+'</div>':'')+bub+'</div>';
+}
+function gStepper(q,max){return '<div class="stepper"><button data-g="q-" aria-label="one die fewer"'+(q<=1?' disabled':'')+'>−</button><output>'+q+'</output><button data-g="q+" aria-label="one die more"'+(q>=max?' disabled':'')+'>+</button></div>';}
+function ctrlHTML(){
+  const ph=G.phase;
+  if(ph==='startroll')return G.needDir?'<div class="row"><button class="btn red" data-g="dir" data-d="1">'+nm(1)+' goes after me</button><button class="btn red" data-g="dir" data-d="-1">'+nm(G.players.length-1)+' goes after me</button></div>':'<div class="row"><button class="btn red" data-g="deal">🎲 Shake the cups: round 1</button></div>';
+  if(ph==='reveal')return '<div class="row"><button class="btn red" data-g="deal">🎲 Next round</button></div>';
+  if(ph==='over')return '<div class="row"><button class="btn red" data-g="start">Play again</button><button class="btn alt" data-g="setup">Change opponents</button></div>';
+  if(P(0).out)return '<p class="muted" style="margin-top:12px">You’re out of dice, so the bots will play it out.</p>';
+  const my=G.turn===0,b=G.bid,s=G.sel,ex=explain(b,s),tot=totalDice();
+  return '<div class="ctrl'+(my?'':' waiting')+'">'+
+    '<div class="lbl">'+(my?(b?'Your move':'Your opening bid'):'Not your turn yet, but you can plan your bid')+'</div>'+
+    '<div class="row">'+gStepper(s.q,tot)+'<span class="x">×</span><div class="facepick">'+[1,2,3,4,5,6].map(f=>'<button data-g="face" data-f="'+f+'" aria-pressed="'+(s.f===f)+'" aria-label="'+FACE[f][1]+'">'+die(f,'md')+'<small>'+FACE[f][1]+'</small></button>').join('')+'</div></div>'+
+    '<div class="row"><button class="btn red" data-g="bid"'+(my&&ex.ok?'':' disabled')+'>Say '+shout(s.q,s.f)+'</button><span class="muted small">'+en(s.q,s.f)+'</span></div>'+
+    (ex.ok?'':'<div class="verdict no">❌ '+ex.msg+'</div>')+
+    '<div class="row calls"><button class="btn gold" data-g="dudo"'+(my&&b?'':' disabled')+'>¡Dudo! <small>I doubt it</small></button><button class="btn teal" data-g="cazar"'+(my&&b?'':' disabled')+'>¡Cazo! <small>exactly</small></button><button class="btn alt" data-g="hint" aria-pressed="'+G.hint+'">💡 '+(G.hint?'Hide hint':'Hint')+'</button></div></div>';
+}
+function hintHTML(){
+  const v=view(0),b=G.bid;let h='';
+  if(!v.see)h+='<p>🙈 <b>Blind round:</b> you can’t look at your dice, so all '+v.total+' dice are a mystery, even yours.</p>';
+  if(!b){
+    const o=openingBid(v,false);
+    h+='<p>You’re opening. '+(v.see?'Count each face in your hand (aces count toward every face). Your best is <b>'+FACE[o.f][1]+'</b>: you hold '+v.known(o.f)+'. ':'')+'On average a third of the other dice will match any face, so a comfortable opener is <b>'+shout(o.q,o.f)+'</b>, about '+pct(v.pTrue(o.q,o.f))+' likely to be true.</p>';
+  }else{
+    const pT=v.pTrue(b.q,b.f),pE=v.pExact(b.q,b.f);
+    h+='<p>The bid: <b>'+shout(b.q,b.f)+'</b> ('+en(b.q,b.f)+').</p>';
+    h+='<p>'+(v.see?'You hold <b>'+v.known(b.f)+'</b>'+(b.f!==1?' (aces included)':'')+'. ':'')+'The other <b>'+v.unk+'</b> dice are hidden from you, and each one counts with a '+(b.f===1?'1-in-6 chance (only aces)':'1-in-3 chance (the face itself or an ace)')+', so expect about <b>'+fmt(v.expect(b.f))+'</b> in total.</p>';
+    h+='<p>Chance the bid is true: <b>'+pct(pT)+'</b> · exactly '+b.q+': <b>'+pct(pE)+'</b></p>';
+    const r=pickRaise(v,b,false),opts=[['dudo',1-pT],['raise',r?r.p:-1],['cazar',pE>0.2?pE:-1]].sort((x,y)=>y[1]-x[1]);
+    const t=opts[0][0];
+    h+='<p>👉 '+(t==='raise'?'A raise looks reasonable, e.g. <b>'+shout(r.q,r.f)+'</b> (about '+pct(r.p)+' likely to be true).':t==='dudo'?'<b>¡Dudo!</b> looks good: the bid is more likely false than anything you could raise to.':'<b>¡Cazo!</b> is tempting: exactly '+b.q+' is quite plausible here.')+'</p>';
+  }
+  const s=G.sel;
+  if(explain(b,s).ok)h+='<p class="small muted">Your planned bid '+shout(s.q,s.f)+' is true about '+pct(v.pTrue(s.q,s.f))+' of the time, going by what you can see.</p>';
+  return '<div class="hint">'+h+'<p class="small muted">The bots only reason from their own dice. Real players also read each other’s bids (and faces 😉).</p></div>';
+}
+function render(){
+  if(G.phase==='setup'){
+    $('#gsetup').hidden=false;$('#gplay').hidden=true;
+    $$('#gsetup [data-g=opp]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===G.opp));
+    return;
+  }
+  $('#gsetup').hidden=true;$('#gplay').hidden=false;
+  const order=G.phase==='startroll'&&G.needDir?'you choose…':orderText(G.phase==='bid'?G.roundStarter:G.starter)+' ↻';
+  $('#gbar').innerHTML='<span class="pill">'+(G.phase==='startroll'?'Who starts?':'Round '+G.round)+'</span><span class="ord">Turn order: <b>'+order+'</b></span>'+(G.blind&&G.phase==='bid'?'<span class="badge red">🙈 Blind round</span>':'')+'<button class="linkbtn" data-g="setup">New game</button>';
+  $('#gseats').innerHTML=G.players.map(gSeat).join('');
+  $('#gtable').innerHTML=G.phase==='startroll'?'<span class="lbl">Everyone rolls one die: highest starts</span>':
+    '<span class="lbl">The bid on the table</span>'+bidBlock(G.bid&&{q:G.bid.q,f:G.bid.f,who:nm(G.bid.by)})+
+    (G.log.length>1?'<div class="log">'+G.log.map(([i,q,f])=>'<span>'+nm(i)+': '+es(q,f)+'</span>').join('<span class="arr">→</span>')+'</div>':'');
+  $('#gctrl').innerHTML=ctrlHTML();
+  $('#ghint').innerHTML=G.hint&&G.phase==='bid'&&!P(0).out?hintHTML():'';
+  if(G.phase==='startroll')setMsg(startMsg());
+}
+$('#game').addEventListener('click',e=>{
+  const t=e.target.closest('[data-g]');if(!t||t.disabled)return;
+  const a=t.dataset.g,box=$('#game');
+  rerender(box,()=>{
+    switch(a){
+      case 'opp':G.opp=+t.dataset.n;break;
+      case 'start':newGame();return;
+      case 'setup':G.gen++;G.phase='setup';break;
+      case 'dir':G.dir=+t.dataset.d;G.needDir=false;break;
+      case 'deal':startRound();return;
+      case 'face':{const f=+t.dataset.f;G.sel={f,q:Math.max(1,Math.min(totalDice(),minFor(G.bid,f)))};break;}
+      case 'q-':G.sel.q=Math.max(1,G.sel.q-1);break;
+      case 'q+':G.sel.q=Math.min(totalDice(),G.sel.q+1);break;
+      case 'bid':if(G.phase==='bid'&&G.turn===0&&explain(G.bid,G.sel).ok)act(0,{bid:{q:G.sel.q,f:G.sel.f}});return;
+      case 'dudo':case 'cazar':if(G.phase==='bid'&&G.turn===0&&G.bid)act(0,{call:a});return;
+      case 'hint':G.hint=!G.hint;break;
+    }
+    render();
+  });
+});
+render();
+})();
+</script>
+</body>
+</html>
